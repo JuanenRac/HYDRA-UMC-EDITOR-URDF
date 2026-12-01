@@ -237,6 +237,8 @@ class EditorController(QObject):
                 tolerance=self._number("self_collision_tolerance_m", 0.001),
             )
             report.warnings.extend(collision_warnings(found))
+        if self._switch("collision_matrix_check"):
+            report.warnings.extend(self.collision_matrix_warning_lines(robot))
         if self._switch("license_check") and self._mesh_search_root is not None:
             from hydra_editor_urdf.source.licenses import check_mesh_licenses, license_warnings
 
@@ -244,6 +246,33 @@ class EditorController(QObject):
         if self._switch("physical_check"):
             report.warnings.extend(self.physical_warning_lines(robot))
         return report
+
+    def collision_matrix_warning_lines(self, robot: Robot) -> list[str]:
+        """The warnings of the collision matrix check: the file named by `collision_matrix_file` (a JSON list of the pairs a
+        planner skips) is checked against the model; with no file, only the pairs that overlap in the home pose are named.
+        A file that cannot be read is one warning, never a failure of the load."""
+        import json
+
+        from hydra_editor_urdf.urdf.collision_matrix import matrix_warnings, pairs_from_dict, verify_collision_matrix
+
+        disabled: set = set()
+        path = i18n.load_config().get("collision_matrix_file")
+        if isinstance(path, str) and path.strip():
+            try:
+                disabled = pairs_from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
+            except (OSError, ValueError) as exc:
+                return [f"Collision matrix: the file {path!r} cannot be used: {exc}"]
+        issues = verify_collision_matrix(
+            robot,
+            disabled,
+            self.mesh_resolver,
+            samples=int(self._number("collision_matrix_samples", 200)),
+            seed=int(self._number("collision_matrix_seed", 0)),
+            tolerance=self._number("self_collision_tolerance_m", 0.001),
+        )
+        if not disabled:  # no file to compare with: only the home pose is a finding, the rest would be noise
+            issues = [i for i in issues if i.kind == "always_colliding"]
+        return matrix_warnings(issues)
 
     def physical_warning_lines(self, robot: Robot | None = None) -> list[str]:
         """The warnings of the physical check of the loaded robot, one line each in the language of the app. Computed on
