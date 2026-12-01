@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A matrix of self-collisions, generated and checked, off by default (`collision_matrix_check`):** `urdf/collision_matrix.py` sorts every pair of links into joined by a joint, never overlapping in any sampled pose (the home pose, every joint at each end of its range and `collision_matrix_samples` random poses from `collision_matrix_seed`, 200 and 0 by default), overlapping in the home pose, or overlapping only in some poses, and writes the pairs a planner may skip as a JSON file. With the switch on, the DOF report warns about a pair that a matrix file (`collision_matrix_file`) skips although its boxes overlap, a link the robot does not have, a pair joined by a joint that the file does not skip, and, with or without a file, a pair that overlaps in the home pose (a likely false self-collision). A file that cannot be read is one warning. Nothing is written or refused; 19 tests in `tests/test_collision_matrix.py`.
+
 - **One origin for the corpus of questionable URDF files:** `tests/urdf_invalid/` here is the master that `tools/golden_sync.py` copies to HYDRA-UMC-PHYSICS-REPLICA and HYDRA-UMC-HIL-BRIDGE, with the same fingerprint asserted in the three. Test added.
 
 ## [0.2.2] - Catalog contract, https and limits for downloaded repositories
