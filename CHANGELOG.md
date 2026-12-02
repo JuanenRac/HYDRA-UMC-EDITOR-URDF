@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.2.3] - A matrix of self-collisions, generated and checked
 
 - **A matrix of self-collisions, generated and checked, off by default (`collision_matrix_check`):** `urdf/collision_matrix.py` sorts every pair of links into joined by a joint, never overlapping in any sampled pose (the home pose, every joint at each end of its range and `collision_matrix_samples` random poses from `collision_matrix_seed`, 200 and 0 by default), overlapping in the home pose, or overlapping only in some poses, and writes the pairs a planner may skip as a JSON file. With the switch on, the DOF report warns about a pair that a matrix file (`collision_matrix_file`) skips although its boxes overlap, a link the robot does not have, a pair joined by a joint that the file does not skip, and, with or without a file, a pair that overlaps in the home pose (a likely false self-collision). A file that cannot be read is one warning. Nothing is written or refused; 19 tests in `tests/test_collision_matrix.py`.
 
