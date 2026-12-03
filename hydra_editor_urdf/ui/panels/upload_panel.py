@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QToolButton,
     QListWidget,
     QMessageBox,
     QPushButton,
@@ -107,12 +108,27 @@ class UploadPanel(QWidget):
         self._password = QLineEdit()
         self._password.setPlaceholderText(_("UPLOAD_PASSWORD_PLACEHOLDER"))
         self._password.setEchoMode(QLineEdit.EchoMode.Password)
+        # the eye: shows what was typed and hides it again; its label says what the next press does
+        self._password_eye = QToolButton()
+        self._password_eye.setCheckable(True)
+        self._password_eye.setText(chr(0x1F441))
+        self._password_eye.setToolTip(_("UPLOAD_SHOW_PASSWORD"))
+        self._password_eye.setAccessibleName(_("UPLOAD_SHOW_PASSWORD"))
+
+        def _show_or_hide_password(shown: bool) -> None:
+            self._password.setEchoMode(QLineEdit.EchoMode.Normal if shown else QLineEdit.EchoMode.Password)
+            label = _("UPLOAD_HIDE_PASSWORD" if shown else "UPLOAD_SHOW_PASSWORD")
+            self._password_eye.setToolTip(label)
+            self._password_eye.setAccessibleName(label)
+
+        self._password_eye.toggled.connect(_show_or_hide_password)
         self._connect_btn = QPushButton(_("UPLOAD_CONNECT_BUTTON"))
         self._connect_btn.clicked.connect(self._on_connect)
         conn_row.addWidget(self._host, stretch=2)
         conn_row.addWidget(self._port, stretch=1)
         conn_row.addWidget(self._username, stretch=1)
         conn_row.addWidget(self._password, stretch=1)
+        conn_row.addWidget(self._password_eye)
         conn_row.addWidget(self._connect_btn)
         layout.addLayout(conn_row)
 

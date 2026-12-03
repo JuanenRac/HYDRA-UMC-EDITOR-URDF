@@ -16,6 +16,19 @@ import QtQuick.Layouts
 import QtQuick.VectorImage
 
 ApplicationWindow {
+    // The eye of a password field: it sits inside the field, shows what was typed on a press and hides it again on the next; its label says what the next press does.
+    component EyeButton: ToolButton {
+        property bool revealed: false
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        text: revealed ? "\uD83D\uDE48" : "\uD83D\uDC41"
+        flat: true
+        focusPolicy: Qt.TabFocus
+        Accessible.name: editorBackend.uiText(revealed ? "UPLOAD_HIDE_PASSWORD" : "UPLOAD_SHOW_PASSWORD")
+        ToolTip.visible: hovered
+        ToolTip.text: Accessible.name
+        onClicked: revealed = !revealed
+    }
     id: window
     width: 1680
     height: 960
@@ -735,7 +748,7 @@ ApplicationWindow {
                         TextField { id: hostField; text: "192.168.1.100"; Layout.preferredWidth: 150; color: textPrimary; background: Rectangle { radius: 8; color: panelAlt; border.width: 1; border.color: panelBorder } }
                         SpinBox { id: portField; from: 1; to: 65535; value: 3000; editable: true; Layout.preferredWidth: 120 }
                         TextField { id: userField; text: ""; placeholderText: editorBackend.uiText("UPLOAD_USERNAME_PLACEHOLDER"); placeholderTextColor: muted; Layout.preferredWidth: 90; color: textPrimary; background: Rectangle { radius: 8; color: panelAlt; border.width: 1; border.color: panelBorder } }
-                        TextField { id: passField; text: ""; placeholderText: editorBackend.uiText("UPLOAD_PASSWORD_PLACEHOLDER"); placeholderTextColor: muted; echoMode: TextInput.Password; Layout.preferredWidth: 90; color: textPrimary; background: Rectangle { radius: 8; color: panelAlt; border.width: 1; border.color: panelBorder } }
+                        TextField { id: passField; text: ""; placeholderText: editorBackend.uiText("UPLOAD_PASSWORD_PLACEHOLDER"); placeholderTextColor: muted; echoMode: pwEye1.revealed ? TextInput.Normal : TextInput.Password; rightPadding: 44; Layout.preferredWidth: 90; color: textPrimary; background: Rectangle { radius: 8; color: panelAlt; border.width: 1; border.color: panelBorder }; EyeButton { id: pwEye1 } }
                         GameButton { text: editorBackend.uiText("UPLOAD_CONNECT_BUTTON"); enabled: !editorBackend.uploadConnecting; onClicked: editorBackend.connectToServer(hostField.text, portField.value, userField.text, passField.text) }
                     }
                     Text { text: editorBackend.uploadStatusText; color: editorBackend.uploadConnected ? emerald : muted; font.pixelSize: 10 }
