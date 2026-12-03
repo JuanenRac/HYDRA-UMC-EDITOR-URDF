@@ -130,11 +130,11 @@ def test_the_password_field_of_the_upload_form_has_an_eye_worded_in_every_langua
     assert "echoMode: TextInput.Password;" not in qml
     panel = (root / "hydra_editor_urdf" / "ui" / "panels" / "upload_panel.py").read_text(encoding="utf-8")
     assert "QLineEdit.EchoMode.Normal if shown else QLineEdit.EchoMode.Password" in panel
-    english = {}
+    tables = {}
     for path in sorted((root / "language").glob("*.lng")):
         words = dict(line.split("=", 1) for line in path.read_text(encoding="utf-8").splitlines() if line.startswith(("UPLOAD_SHOW_PASSWORD=", "UPLOAD_HIDE_PASSWORD=")))
         assert sorted(words) == ["UPLOAD_HIDE_PASSWORD", "UPLOAD_SHOW_PASSWORD"], path.name
-        if path.name == "english.lng":
-            english = words
-        else:
-            assert all(words[k] != english[k] for k in words), path.name
+        tables[path.stem] = words
+    for name, words in tables.items():
+        if name != "english":
+            assert all(words[k] != tables["english"][k] for k in words), name
