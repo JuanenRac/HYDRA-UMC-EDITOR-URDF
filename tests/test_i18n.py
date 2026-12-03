@@ -119,3 +119,22 @@ def test_lookup_missing_substitution_key_returns_unsubstituted_text(monkeypatch)
 def test_current_language_reflects_module_state(monkeypatch):
     monkeypatch.setattr(i18n, "_current_language", "italian")
     assert i18n.current_language() == "italian"
+
+
+def test_the_password_field_of_the_upload_form_has_an_eye_worded_in_every_language() -> None:
+    from pathlib import Path
+
+    root = Path(i18n.__file__).resolve().parent.parent
+    qml = (root / "assets" / "qml" / "EditorDeck.qml").read_text(encoding="utf-8")
+    assert "echoMode: pwEye1.revealed ? TextInput.Normal : TextInput.Password" in qml
+    assert "echoMode: TextInput.Password;" not in qml
+    panel = (root / "hydra_editor_urdf" / "ui" / "panels" / "upload_panel.py").read_text(encoding="utf-8")
+    assert "QLineEdit.EchoMode.Normal if shown else QLineEdit.EchoMode.Password" in panel
+    english = {}
+    for path in sorted((root / "language").glob("*.lng")):
+        words = dict(line.split("=", 1) for line in path.read_text(encoding="utf-8").splitlines() if line.startswith(("UPLOAD_SHOW_PASSWORD=", "UPLOAD_HIDE_PASSWORD=")))
+        assert sorted(words) == ["UPLOAD_HIDE_PASSWORD", "UPLOAD_SHOW_PASSWORD"], path.name
+        if path.name == "english.lng":
+            english = words
+        else:
+            assert all(words[k] != english[k] for k in words), path.name
