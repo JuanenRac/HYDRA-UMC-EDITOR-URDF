@@ -13,7 +13,6 @@ a joint touch by design and are not compared. The result is a list of warnings, 
 from __future__ import annotations
 
 import itertools
-import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
@@ -22,6 +21,7 @@ import numpy as np
 
 from hydra_editor_urdf.models import BoxGeometry, CylinderGeometry, MeshGeometry, Robot, SphereGeometry
 from hydra_editor_urdf.render.kinematics import compute_link_world_transforms, default_joint_values, jog_range, origin_to_matrix
+from hydra_editor_urdf.finite import is_finite
 
 DEFAULT_TOLERANCE = 0.001  # meters of overlap below which two boxes are taken as touching
 DEFAULT_STEPS = 9
@@ -124,7 +124,7 @@ def find_self_collisions(
 ) -> list[SelfCollision]:
     """The pairs of links that overlap at the home pose (the middle of every range), and those that first overlap while one
     joint at a time is jogged over its whole range in `steps` steps with the others at home. One entry per pair."""
-    if not math.isfinite(tolerance) or tolerance < 0:
+    if not is_finite(tolerance) or tolerance < 0:
         tolerance = DEFAULT_TOLERANCE
     steps = max(2, int(steps))
     local = link_local_boxes(robot, resolver)

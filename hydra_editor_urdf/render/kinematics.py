@@ -23,6 +23,7 @@ import math
 import numpy as np
 
 from hydra_editor_urdf.models import Joint, JointType, Origin, Robot
+from hydra_editor_urdf.finite import is_finite
 
 
 def rpy_to_matrix(rpy: tuple[float, float, float]) -> np.ndarray:
@@ -96,7 +97,7 @@ def jog_range(joint: Joint) -> tuple[float, float]:
     if joint.type == JointType.CONTINUOUS or joint.limit is None:
         return (-math.pi, math.pi)
     lower, upper = joint.limit.lower, joint.limit.upper
-    if not (math.isfinite(lower) and math.isfinite(upper)):
+    if not (is_finite(lower) and is_finite(upper)):
         return (-math.pi, math.pi)
     if upper <= lower:
         upper = lower + 1e-6

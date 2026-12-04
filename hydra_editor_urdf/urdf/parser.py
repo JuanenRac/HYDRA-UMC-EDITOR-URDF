@@ -18,7 +18,6 @@
 # =============================================================================
 from __future__ import annotations
 
-import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -40,6 +39,7 @@ from hydra_editor_urdf.models import (
     Visual,
     unit_axis,
 )
+from hydra_editor_urdf.finite import is_finite
 
 
 class UrdfParseError(Exception):
@@ -66,7 +66,7 @@ def _parse_float(text: str | float, *, field: str) -> float:
         value = float(text)
     except (TypeError, ValueError) as exc:
         raise UrdfParseError(f"{field} must be a real number, got {text!r}") from exc
-    if not math.isfinite(value):
+    if not is_finite(value):
         raise UrdfParseError(f"{field} must be a finite number, got {text!r}")
     return value
 

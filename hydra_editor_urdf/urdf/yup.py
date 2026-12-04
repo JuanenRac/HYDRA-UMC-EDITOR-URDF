@@ -26,6 +26,7 @@ from hydra_editor_urdf.models import (
     Robot,
     SphereGeometry,
 )
+from hydra_editor_urdf.finite import is_finite
 
 
 def _scaled_origin(origin: Origin, s: float) -> Origin:
@@ -46,7 +47,7 @@ def _scale_geometry(geometry, s: float) -> None:
 
 def scale_robot(robot: Robot, s: float) -> Robot:
     """A copy of `robot` with every length multiplied by `s` (the mass stays, the inertia follows the square of the length)."""
-    if not math.isfinite(s) or s <= 0:
+    if not is_finite(s) or s <= 0:
         raise ValueError(f"the scale must be a positive number, got {s!r}")
     out = copy.deepcopy(robot)
     for link in out.links.values():

@@ -17,10 +17,10 @@
 # =============================================================================
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, field
 
 from hydra_editor_urdf.models import JointType, Robot
+from hydra_editor_urdf.finite import is_finite
 
 MIN_SUPPORTED_DOF = 3
 MAX_SUPPORTED_DOF = 6
@@ -172,7 +172,7 @@ def validate(robot: Robot) -> DofReport:
         # exists between two bounds that don't overlap - and was
         # previously never checked at all here.
         elif joint.limit is not None and not all(
-            math.isfinite(v) for v in (joint.limit.lower, joint.limit.upper, joint.limit.effort, joint.limit.velocity)
+            is_finite(v) for v in (joint.limit.lower, joint.limit.upper, joint.limit.effort, joint.limit.velocity)
         ):
             reasons.append(f"Joint {joint.name!r} has a <limit> with a value that is not a finite number.")
         elif joint.limit is not None and joint.limit.lower > joint.limit.upper:
@@ -214,7 +214,7 @@ def validate(robot: Robot) -> DofReport:
         for j in movable
         if j.type != JointType.CONTINUOUS
         and j.limit is not None
-        and all(math.isfinite(v) for v in (j.limit.lower, j.limit.upper))
+        and all(is_finite(v) for v in (j.limit.lower, j.limit.upper))
         and j.limit.lower == j.limit.upper
     ]
     warnings = [

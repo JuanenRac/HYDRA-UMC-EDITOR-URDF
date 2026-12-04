@@ -23,7 +23,6 @@ Nothing is written and nothing is refused: the result is data and warnings.
 from __future__ import annotations
 
 import itertools
-import math
 import random
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -32,6 +31,7 @@ from typing import Callable
 from hydra_editor_urdf.models import Robot
 from hydra_editor_urdf.render.kinematics import default_joint_values, jog_range
 from hydra_editor_urdf.urdf.self_collision import DEFAULT_TOLERANCE, _adjacent_pairs, _colliding, link_local_boxes
+from hydra_editor_urdf.finite import is_finite
 
 DEFAULT_SAMPLES = 200
 MAX_SAMPLES = 5000
@@ -95,7 +95,7 @@ def generate_collision_matrix(
     tolerance: float = DEFAULT_TOLERANCE,
 ) -> CollisionMatrix:
     """Classifies every pair of links that have geometry. Deterministic: the same robot, samples and seed give the same matrix."""
-    if not math.isfinite(tolerance) or tolerance < 0:
+    if not is_finite(tolerance) or tolerance < 0:
         tolerance = DEFAULT_TOLERANCE
     samples = max(0, min(MAX_SAMPLES, int(samples)))
     local = link_local_boxes(robot, resolver)
