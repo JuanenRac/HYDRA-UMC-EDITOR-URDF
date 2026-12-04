@@ -23,6 +23,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from hydra_editor_urdf.finite import is_finite
 
 
 class JointType(str, Enum):
@@ -168,7 +169,7 @@ def unit_axis(axis: tuple[float, float, float]) -> tuple[float, float, float] | 
     non-finite component. URDF consumers normalise the axis they read; a zero axis has no direction to normalise."""
     import math
 
-    if not all(math.isfinite(c) for c in axis):
+    if not all(is_finite(c) for c in axis):
         return None
     length = math.sqrt(sum(c * c for c in axis))
     if length < 1e-12:

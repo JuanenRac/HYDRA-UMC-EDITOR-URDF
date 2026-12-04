@@ -27,6 +27,7 @@ from ..models import (
     Robot,
     SphereGeometry,
 )
+from hydra_editor_urdf.finite import is_finite
 
 
 class UrdfSaveError(ValueError):
@@ -38,7 +39,7 @@ class UrdfSaveError(ValueError):
 
 
 def _finite(*values: float) -> bool:
-    return all(isinstance(v, (int, float)) and math.isfinite(v) for v in values)
+    return all(isinstance(v, (int, float)) and is_finite(v) for v in values)
 
 
 def _geometry_issues(where: str, geometry: object, mesh_root: Path | None) -> list[str]:
@@ -71,7 +72,7 @@ def check_before_save(robot: Robot, mesh_root: Path | None = None) -> list[str]:
         label = f"joint {joint.name!r}"
         if joint.is_movable:
             length = math.sqrt(sum(c * c for c in joint.axis)) if _finite(*joint.axis) else float("nan")
-            if not math.isfinite(length) or length < 1e-9:
+            if not is_finite(length) or length < 1e-9:
                 issues.append(f"{label}: the axis {joint.axis} is not a direction")
         if joint.type in (JointType.REVOLUTE, JointType.PRISMATIC):
             limit = joint.limit

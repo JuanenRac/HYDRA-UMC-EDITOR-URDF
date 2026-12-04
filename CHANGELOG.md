@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A number too large for a float is refused instead of failing with an overflow:** every check of a finite number in the package now goes through one helper, and a test keeps `math.isfinite` from being called anywhere else in the package.
+
 - **The password field of the upload form has an eye:** it shows what was typed and hides it again, in the window and in the Qt Quick deck (hidden by default, label in the eight languages). A test covers it and a new check (tools/check_password_eye.py, run by its own workflow) fails when a hidden field without an eye is added.
 
 - **The self-collision check is covered by tests of every kind of geometry:** boxes, cylinders, spheres and meshes (scaled, negatively scaled, missing, damaged or empty), the origin of each shape, the tolerance and its fallback, the number of jog steps, the first value that closes a gap, the order of the result and the words of the warnings.

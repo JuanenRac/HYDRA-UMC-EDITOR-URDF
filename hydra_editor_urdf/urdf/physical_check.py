@@ -43,6 +43,7 @@ from hydra_editor_urdf.models import (
     Robot,
     SphereGeometry,
 )
+from hydra_editor_urdf.finite import is_finite
 
 RULES = (
     "tree_no_root",
@@ -98,7 +99,7 @@ class PhysicalLimits:
             value = config.get(key, default)
             if isinstance(value, bool) or not isinstance(value, (int, float)):
                 return default
-            return float(value) if math.isfinite(value) and value > 0 else default
+            return float(value) if is_finite(value) and value > 0 else default
 
         return PhysicalLimits(
             max_length_m=number("physical_max_length_m", defaults.max_length_m),
@@ -146,7 +147,7 @@ def _fmt(value: float) -> str:
 
 
 def _finite(*values: float) -> bool:
-    return all(math.isfinite(v) for v in values)
+    return all(is_finite(v) for v in values)
 
 
 # --- the tree ---------------------------------------------------------------------------------------------------------------
@@ -306,7 +307,7 @@ def _joint_warnings(robot: Robot, limits: PhysicalLimits) -> list[PhysicalWarnin
         if joint.type in (JointType.REVOLUTE, JointType.PRISMATIC, JointType.CONTINUOUS, JointType.PLANAR):
             axis = joint.axis
             norm = math.sqrt(sum(c * c for c in axis)) if _finite(*axis) else float("nan")
-            if not math.isfinite(norm) or norm < 1e-12:
+            if not is_finite(norm) or norm < 1e-12:
                 found.append(PhysicalWarning("axis_zero", element, "x y z = " + " ".join(_fmt(c) for c in axis), "a non-zero axis", "1 0 0"))
             elif abs(norm - 1.0) > _AXIS_TOLERANCE:
                 found.append(PhysicalWarning("axis_not_unit", element, f"length {_fmt(norm)}", "length 1", " ".join(_fmt(c / norm) for c in axis)))
