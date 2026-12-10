@@ -35,7 +35,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from hydra_editor_urdf.models import BoxGeometry, CylinderGeometry, Geometry, MeshGeometry, SphereGeometry
+from hydra_editor_urdf.models import BoxGeometry, CylinderGeometry, Geometry, MeshGeometry, Origin, SphereGeometry
 
 # A generic aluminum-alloy density - the ecosystem's own real robot links
 # (HYDRA-UMC's own Robot Controller Board enclosure, most of the sample
@@ -73,6 +73,21 @@ def cylinder_volume(radius: float, length: float) -> float:
 
 def sphere_volume(radius: float) -> float:
     return (4.0 / 3.0) * math.pi * radius**3
+
+
+def inertial_origin(shape_origin: Origin, local_center: tuple[float, float, float] = (0.0, 0.0, 0.0)) -> Origin:
+    """Where the inertial frame of a shape goes, in the frame of the link: at the centre of the shape and with its axes.
+
+    `shape_origin` is the `<origin>` of the visual the tensor was computed from, and `local_center` the centre of the
+    shape in its own frame (zero for the primitives, the middle of the bounding box for a mesh). The centre is turned by
+    the URDF roll, pitch and yaw (rotations about the fixed X, Y and Z axes, in that order) and moved by `xyz`."""
+    roll, pitch, yaw = shape_origin.rpy
+    x, y, z = local_center
+    y, z = y * math.cos(roll) - z * math.sin(roll), y * math.sin(roll) + z * math.cos(roll)
+    x, z = x * math.cos(pitch) + z * math.sin(pitch), -x * math.sin(pitch) + z * math.cos(pitch)
+    x, y = x * math.cos(yaw) - y * math.sin(yaw), x * math.sin(yaw) + y * math.cos(yaw)
+    ox, oy, oz = shape_origin.xyz
+    return Origin(xyz=(ox + x, oy + y, oz + z), rpy=(roll, pitch, yaw))
 
 
 def _box_inertia(mass: float, size: tuple[float, float, float]) -> tuple[float, float, float]:

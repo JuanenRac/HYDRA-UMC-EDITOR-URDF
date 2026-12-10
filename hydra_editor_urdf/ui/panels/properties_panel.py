@@ -30,8 +30,8 @@ from PySide6.QtWidgets import (
 
 from hydra_editor_urdf.app import EditorController
 from hydra_editor_urdf.i18n import _
-from hydra_editor_urdf.inertia_calc import estimate_inertial
-from hydra_editor_urdf.models import Inertial, JointLimit, JointType, Material, MeshGeometry, Robot
+from hydra_editor_urdf.inertia_calc import estimate_inertial, inertial_origin
+from hydra_editor_urdf.models import Inertial, JointLimit, JointType, Material, MeshGeometry, Origin, Robot
 
 
 class _AxisSpinRow(QWidget):
@@ -148,6 +148,10 @@ class PropertiesPanel(QWidget):
         self._selected_mesh_geometry: MeshGeometry | None = None
         self._selected_joint_name: str | None = None
         self._selected_visual_geometry = None
+        self._selected_visual_origin = Origin.identity()
+        self._selected_visual_count = 0
+        # the inertial frame of the values of the last calculation; None while the fields show what the link already had
+        self._calculated_origin: Origin | None = None
 
         controller.robot_loaded.connect(lambda robot, _report: self._on_robot_loaded(robot))
         controller.selected_link_changed.connect(self._on_selection_changed)
@@ -183,6 +187,9 @@ class PropertiesPanel(QWidget):
         self._rebuild_scale_row(first_visual)
 
         self._selected_visual_geometry = first_visual.geometry if first_visual is not None else None  # type: ignore[assignment]
+        self._selected_visual_origin = first_visual.origin if first_visual is not None else Origin.identity()
+        self._selected_visual_count = len(link.visuals)
+        self._calculated_origin = None
         self._inertial_group.setEnabled(first_visual is not None)
         self._inertial_note.setText("")
         existing = link.inertial
@@ -292,6 +299,7 @@ class PropertiesPanel(QWidget):
             return
         geometry = self._selected_visual_geometry
         mesh_bbox_size: tuple[float, float, float] | None = None
+        center = (0.0, 0.0, 0.0)
         if isinstance(geometry, MeshGeometry):
             # Resolve the real mesh file the same way the viewport already
             # does (controller.mesh_resolver), then load it to get real
@@ -308,6 +316,8 @@ class PropertiesPanel(QWidget):
                 maxs = mesh.vertices.max(axis=0)
                 extents = maxs - mins
                 mesh_bbox_size = (float(extents[0]), float(extents[1]), float(extents[2]))
+                middle = (maxs + mins) / 2
+                center = (float(middle[0]), float(middle[1]), float(middle[2]))
             except Exception:
                 self._inertial_note.setText(_("PROPS_INERTIAL_MESH_LOAD_FAILED"))
                 return
@@ -322,22 +332,38 @@ class PropertiesPanel(QWidget):
         self._inertial_ixx.setValue(result.ixx)
         self._inertial_iyy.setValue(result.iyy)
         self._inertial_izz.setValue(result.izz)
+        self._calculated_origin = inertial_origin(self._selected_visual_origin, center)
 
         notes = []
         if result.mass_is_assumed:
             notes.append(_("PROPS_INERTIAL_MASS_ASSUMED"))
         if result.is_mesh_approximation:
             notes.append(_("PROPS_INERTIAL_MESH_APPROX"))
+        if self._selected_visual_count > 1:
+            notes.append(_("PROPS_INERTIAL_FIRST_SHAPE_ONLY"))
         self._inertial_note.setText(" ".join(notes))
 
     def _on_apply_inertial(self) -> None:
         if self._robot is None or self._link_name is None:
             return
         link = self._robot.links[self._link_name]
+        existing = link.inertial
+        calculated = self._calculated_origin
+        # a calculated tensor is about the principal axes of the shape, at its centre; values typed by hand keep the frame and the products of inertia the link had
+        if calculated is not None:
+            origin, products = calculated, (0.0, 0.0, 0.0)
+        elif existing is not None:
+            origin, products = existing.origin, (existing.ixy, existing.ixz, existing.iyz)
+        else:
+            origin, products = Origin.identity(), (0.0, 0.0, 0.0)
         inertial = Inertial(
             mass=self._inertial_mass.value(),
+            origin=Origin(xyz=origin.xyz, rpy=origin.rpy),
             ixx=self._inertial_ixx.value(),
+            ixy=products[0],
+            ixz=products[1],
             iyy=self._inertial_iyy.value(),
+            iyz=products[2],
             izz=self._inertial_izz.value(),
         )
 

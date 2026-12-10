@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **"Apply inertia" puts the centre of mass where the shape is:** a calculated inertia was written with an identity `<origin>`, so the centre of mass of an offset or rotated shape ended at the joint. It now takes the origin of the visual it was computed from (and the middle of the bounding box of a mesh), and values typed by hand keep the origin and the products of inertia the link already had. The panel says when only the first of several shapes was used (in the eight languages).
+
 - **A number too large for a float is refused instead of failing with an overflow:** every check of a finite number in the package now goes through one helper, and a test keeps `math.isfinite` from being called anywhere else in the package.
 
 - **The password field of the upload form has an eye:** it shows what was typed and hides it again, in the window and in the Qt Quick deck (hidden by default, label in the eight languages). A test covers it and a new check (tools/check_password_eye.py, run by its own workflow) fails when a hidden field without an eye is added.

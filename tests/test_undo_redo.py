@@ -154,6 +154,51 @@ def test_the_inertial_apply_of_the_panel_can_be_undone(controller) -> None:
     assert controller.robot.links["a"].inertial.ixx == 0.5
 
 
+def test_a_calculated_inertia_sits_at_the_centre_of_the_shape_it_came_from(controller) -> None:
+    import math
+
+    from hydra_editor_urdf.models import CylinderGeometry, Origin, Visual
+    from hydra_editor_urdf.ui.panels.properties_panel import PropertiesPanel
+
+    shape = Visual(origin=Origin(xyz=(0.0, 0.0, 0.25), rpy=(0.0, math.pi / 2, 0.0)), geometry=CylinderGeometry(radius=0.05, length=0.5))
+    controller.robot.links["a"].visuals = [shape]
+    panel = PropertiesPanel(controller)
+    panel._on_robot_loaded(controller.robot)
+    controller.set_selected_link("a")
+    panel._on_calc_inertial()
+    panel._on_apply_inertial()
+    inertial = controller.robot.links["a"].inertial
+    assert inertial.origin.xyz == (0.0, 0.0, 0.25) and inertial.origin.rpy == (0.0, math.pi / 2, 0.0)
+    assert inertial.origin is not shape.origin
+
+
+def test_applying_by_hand_keeps_the_frame_and_the_products_the_link_had(controller) -> None:
+    from hydra_editor_urdf.models import Inertial, Origin
+    from hydra_editor_urdf.ui.panels.properties_panel import PropertiesPanel
+
+    controller.robot.links["a"].inertial = Inertial(mass=1.0, origin=Origin(xyz=(0.1, 0.2, 0.3)), ixx=1.0, ixy=0.1, ixz=0.2, iyy=1.0, iyz=0.3, izz=1.0)
+    panel = PropertiesPanel(controller)
+    panel._on_robot_loaded(controller.robot)
+    controller.set_selected_link("a")
+    panel._inertial_mass.setValue(2.0)
+    panel._on_apply_inertial()
+    inertial = controller.robot.links["a"].inertial
+    assert inertial.mass == 2.0 and inertial.origin.xyz == (0.1, 0.2, 0.3)
+    assert (inertial.ixy, inertial.ixz, inertial.iyz) == (0.1, 0.2, 0.3)
+
+
+def test_the_centre_of_a_mesh_is_turned_with_its_shape() -> None:
+    import math
+
+    from hydra_editor_urdf.inertia_calc import inertial_origin
+    from hydra_editor_urdf.models import Origin
+
+    turned = inertial_origin(Origin(xyz=(1.0, 0.0, 0.0), rpy=(0.0, 0.0, math.pi / 2)), (0.5, 0.0, 0.0))
+    assert turned.xyz == pytest.approx((1.0, 0.5, 0.0))
+    pitched = inertial_origin(Origin(rpy=(0.0, math.pi / 2, 0.0)), (0.0, 0.0, 0.5))
+    assert pitched.xyz == pytest.approx((0.5, 0.0, 0.0))
+
+
 def test_the_scale_and_joint_apply_of_the_panel_can_be_undone(controller) -> None:
     from hydra_editor_urdf.models import JointType
     from hydra_editor_urdf.ui.panels.properties_panel import PropertiesPanel

@@ -52,6 +52,7 @@ PROPS_NON_FINITE_VALUE=输入的值不是有效数字（请使用小数点）—
 PROPS_INERTIAL_MESH_LOAD_FAILED=无法加载此网格文件——请手动输入质量/惯量。
 PROPS_INERTIAL_MASS_ASSUMED=质量根据通用铝密度（2700 kg/m3）假定——请输入真实质量并重新计算以获得准确结果。
 PROPS_INERTIAL_MESH_APPROX=根据此网格的包围盒近似计算，而非其真实形状。
+PROPS_INERTIAL_FIRST_SHAPE_ONLY=只使用了该连杆的第一个形状。
 PROPS_SELECTED_LINK=连杆：{link}
 UPLOAD_SERVER_LABEL=HYDRA-UMC-STUDIO 服务器（主机／端口／管理员用户名／密码）
 UPLOAD_USERNAME_PLACEHOLDER=用户名

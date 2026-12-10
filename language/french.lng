@@ -52,6 +52,7 @@ PROPS_NON_FINITE_VALUE=Une valeur saisie n'est pas un nombre valide (utilisez un
 PROPS_INERTIAL_MESH_LOAD_FAILED=Impossible de charger ce fichier de maillage - saisissez la masse/inertie manuellement.
 PROPS_INERTIAL_MASS_ASSUMED=Masse supposée à partir d'une densité d'aluminium générique (2700 kg/m3) - saisissez une masse réelle et recalculez pour un résultat précis.
 PROPS_INERTIAL_MESH_APPROX=Approximé à partir de la boîte englobante de ce maillage, pas de sa forme réelle.
+PROPS_INERTIAL_FIRST_SHAPE_ONLY=Seule la première forme de ce segment a été utilisée.
 PROPS_SELECTED_LINK=Liaison : {link}
 UPLOAD_SERVER_LABEL=Serveur HYDRA-UMC-STUDIO (hôte / port / identifiant admin / mot de passe)
 UPLOAD_USERNAME_PLACEHOLDER=Nom d'utilisateur

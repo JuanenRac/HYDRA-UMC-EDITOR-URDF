@@ -52,6 +52,7 @@ PROPS_NON_FINITE_VALUE=A typed value is not a valid number (use a decimal point)
 PROPS_INERTIAL_MESH_LOAD_FAILED=Couldn't load this mesh file - enter mass/inertia by hand.
 PROPS_INERTIAL_MASS_ASSUMED=Mass assumed from a generic aluminum density (2700 kg/m3) - enter a real mass and recalculate for an accurate result.
 PROPS_INERTIAL_MESH_APPROX=Approximated from this mesh's bounding box, not its real shape.
+PROPS_INERTIAL_FIRST_SHAPE_ONLY=Only the first shape of this link was used.
 PROPS_SELECTED_LINK=Link: {link}
 UPLOAD_SERVER_LABEL=HYDRA-UMC-STUDIO server (host / port / admin username / password)
 UPLOAD_USERNAME_PLACEHOLDER=Username
