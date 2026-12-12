@@ -1,11 +1,17 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+import os
+import PySide6
+
+# The Qt plugins come from the PySide6 the build runs with, not from a fixed folder.
+_PYSIDE_PLUGINS = os.path.join(os.path.dirname(PySide6.__file__), 'plugins')
+
 
 a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('assets', 'assets'), ('C:/Users/juane/Documents/GitHub/HYDRA-UMC-EDITOR-URDF/.venv/Lib/site-packages/PySide6/plugins/platforms', 'PySide6/plugins/platforms'), ('C:/Users/juane/Documents/GitHub/HYDRA-UMC-EDITOR-URDF/.venv/Lib/site-packages/PySide6/plugins/styles', 'PySide6/plugins/styles'), ('C:/Users/juane/Documents/GitHub/HYDRA-UMC-EDITOR-URDF/.venv/Lib/site-packages/PySide6/plugins/imageformats', 'PySide6/plugins/imageformats'), ('C:/Users/juane/Documents/GitHub/HYDRA-UMC-EDITOR-URDF/.venv/Lib/site-packages/PySide6/plugins/iconengines', 'PySide6/plugins/iconengines')],
+    datas=[('assets', 'assets')] + [(os.path.join(_PYSIDE_PLUGINS, name), 'PySide6/plugins/' + name) for name in ('platforms', 'styles', 'imageformats', 'iconengines')],
     hiddenimports=['PySide6.QtOpenGL', 'PySide6.QtOpenGLWidgets', 'OpenGL.platform.win32'],
     hookspath=[],
     hooksconfig={},

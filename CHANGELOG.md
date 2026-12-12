@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+- **The packaging spec no longer names a folder of one computer:** `HYDRA-UMC_EDITOR-URDF.spec` took the Qt plugin folders from a fixed path into a user profile; it now finds them in the PySide6 the build runs with. `tools/extra_checks.py` also fails when a versioned text file holds a path into a user profile (`C:/Users/<name>/...`, with backslashes or seen from WSL), tested in `tests/test_profile_paths.py`.
+
 ## [0.2.4] - Hardening and fixes
 
 - **"Apply inertia" puts the centre of mass where the shape is:** a calculated inertia was written with an identity `<origin>`, so the centre of mass of an offset or rotated shape ended at the joint. It now takes the origin of the visual it was computed from (and the middle of the bounding box of a mesh), and values typed by hand keep the origin and the products of inertia the link already had. The panel says when only the first of several shapes was used (in the eight languages).
