@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 - **The packaging spec no longer names a folder of one computer:** `HYDRA-UMC_EDITOR-URDF.spec` took the Qt plugin folders from a fixed path into a user profile; it now finds them in the PySide6 the build runs with. `tools/extra_checks.py` also fails when a versioned text file holds a path into a user profile (`C:/Users/<name>/...`, with backslashes or seen from WSL), tested in `tests/test_profile_paths.py`.
 
 ## [0.2.4] - Hardening and fixes
