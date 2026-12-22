@@ -18,6 +18,7 @@
 # =============================================================================
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -49,6 +50,10 @@ class UrdfParseError(Exception):
     source_panel.py surface directly to the operator, not a stack trace."""
 
 
+#: A plain decimal number (ASCII digits only), or the words float() reads as not-finite, which are refused with their own message.
+_NUMBER_FORM = re.compile(r"[+-]?(?:(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|nan|inf|infinity)", re.ASCII | re.IGNORECASE)
+
+
 def _parse_float(text: str | float, *, field: str) -> float:
     """Parse one URDF numeric attribute, rejecting a non-finite result.
 
@@ -63,6 +68,9 @@ def _parse_float(text: str | float, *, field: str) -> float:
     substituting corrupted geometry for a successful parse.
     """
     try:
+        if isinstance(text, str) and not _NUMBER_FORM.fullmatch(text.strip()):
+            # float() also reads "1_0" as 10 and the digits of other scripts as numbers: a URDF writes plain decimals
+            raise ValueError(text)
         value = float(text)
     except (TypeError, ValueError) as exc:
         raise UrdfParseError(f"{field} must be a real number, got {text!r}") from exc
