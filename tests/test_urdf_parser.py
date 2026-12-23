@@ -440,3 +440,43 @@ def test_unit_axis_helper_handles_zero_non_finite_and_unit_vectors():
     assert unit_axis((float("inf"), 0.0, 0.0)) is None
     assert unit_axis((0.0, 1.0, 0.0)) == (0.0, 1.0, 0.0)
     assert unit_axis((0.0, -3.0, 0.0)) == (0.0, -1.0, 0.0)
+
+
+# --- the forms of a number that a URDF may use ---------------------------
+
+
+def _sphere(radius: str) -> str:
+    return f'<robot><link name="a"><visual><geometry><sphere radius="{radius}"/></geometry></visual></link></robot>'
+
+
+def _radius(radius: str) -> float:
+    return parse_urdf_string(_sphere(radius)).links["a"].visuals[0].geometry.radius
+
+
+@pytest.mark.parametrize("text", ["1_0", "1_000.5", "١٢", "１２", "1e1_0", "0x10", "1,5", "--1", "+-1", "1e", ".", "1 2"])
+def test_a_number_written_in_a_form_python_reads_but_a_urdf_does_not_is_refused(text):
+    # float("1_0") is 10.0 and float("١٢") is 12.0: both used to be taken as real lengths
+    with pytest.raises(UrdfParseError, match="real number"):
+        parse_urdf_string(_sphere(text))
+
+
+@pytest.mark.parametrize(("text", "expected"), [("+2", 2.0), ("-0.5", -0.5), (".5", 0.5), ("5.", 5.0), ("1e-3", 0.001), ("1E3", 1000.0), (" 0.25 ", 0.25), ("0", 0.0)])
+def test_the_plain_decimal_forms_are_still_read(text, expected):
+    assert _radius(text) == expected
+
+
+@pytest.mark.parametrize("text", ["NaN", "-Infinity", "+INF", "inf"])
+def test_not_finite_words_keep_their_own_message_whatever_the_case(text):
+    with pytest.raises(UrdfParseError, match="finite number"):
+        parse_urdf_string(_sphere(text))
+
+
+def test_a_number_too_large_for_a_float_is_not_finite_and_not_an_overflow():
+    with pytest.raises(UrdfParseError, match="finite number"):
+        parse_urdf_string(_sphere("1e999"))
+
+
+def test_a_lax_number_inside_a_vector_is_refused_with_its_position():
+    xml = '<robot><link name="a"/><link name="b"/><joint name="j" type="fixed"><origin xyz="0 1_0 0"/><parent link="a"/><child link="b"/></joint></robot>'
+    with pytest.raises(UrdfParseError, match=r"\[1\] must be a real number"):
+        parse_urdf_string(xml)
