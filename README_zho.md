@@ -82,6 +82,22 @@ GPL-3.0-or-later - see LICENSE
   <img src="images/architecture.svg" alt="HYDRA-UMC-EDITOR-URDF architecture" width="100%">
 </p>
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/editor.png" alt="机器人编辑器" width="100%">
+</p>
+
+<p align="center"><em>从 URDF 文件加载的示例机械臂：连杆树、3D 视图、关节滑块以及所选连杆的属性。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/dof.png" alt="自由度检查" width="100%">
+</p>
+
+<p align="center"><em>将模型上传到服务器之前的自由度检查。</em></p>
+
 ## ✨ 功能
 
 ### 源加载——GitHub 或本地文件夹
@@ -366,7 +382,7 @@ HYDRA-UMC-EDITOR-URDF/
 │   ├── server/                      HYDRA-UMC-SERVER 的客户端
 │   └── ui/                          窗口、停靠面板、对话框和主题
 ├── assets/                          图标、深色主题和 Qt Quick 面板
-├── images/                          横幅和 README 的图片
+├── images/                          README 横幅和截图
 ├── language/                        english/spanish/italian/french/german/chinese/japanese/portuguese.lng —— 位于 exe 旁边，未打包
 ├── docs/                            项目文档
 ├── tests/                           真实的 pytest 套件(355 个测试)——只测纯逻辑,这里完全没有导入 PySide6

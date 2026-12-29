@@ -82,6 +82,22 @@ GPL-3.0-or-later - see LICENSE
   <img src="images/architecture.svg" alt="HYDRA-UMC-EDITOR-URDF architecture" width="100%">
 </p>
 
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/editor.png" alt="ロボットエディター" width="100%">
+</p>
+
+<p align="center"><em>URDF ファイルから読み込んだサンプルアーム：リンクツリー、3D ビュー、関節スライダー、選択したリンクのプロパティ。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/dof.png" alt="自由度チェック" width="100%">
+</p>
+
+<p align="center"><em>モデルをサーバーにアップロードする前の自由度チェック。</em></p>
+
 ## ✨ 機能
 
 ### ソースの読み込み——GitHub またはローカルフォルダ
@@ -373,7 +389,7 @@ HYDRA-UMC-EDITOR-URDF/
 │   ├── server/                      HYDRA-UMC-SERVER のクライアント
 │   └── ui/                          ウィンドウ、ドック、ダイアログ、テーマ
 ├── assets/                          アイコン、ダークテーマ、Qt Quick デッキ
-├── images/                          バナーと README の図
+├── images/                          README のバナーとスクリーンショット
 ├── language/                        english/spanish/italian/french/german/chinese/japanese/portuguese.lng —— exe の隣に置かれ、バンドルされない
 ├── docs/                            プロジェクトの文書
 ├── tests/                           実際の pytest スイート(355 件のテスト)—— 純粋なロジックのみ、ここでは PySide6 のインポートは一切なし
