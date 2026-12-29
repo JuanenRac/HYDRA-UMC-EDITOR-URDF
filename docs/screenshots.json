@@ -1,0 +1,50 @@
+{
+  "screens": [
+    {
+      "file": "editor.png",
+      "alt": {
+        "en": "The robot editor",
+        "es": "El editor de robots",
+        "fr": "L'éditeur de robots",
+        "it": "L'editor di robot",
+        "de": "Der Robotereditor",
+        "zh": "机器人编辑器",
+        "ja": "ロボットエディター",
+        "pt": "O editor de robôs"
+      },
+      "caption": {
+        "en": "A sample arm loaded from a URDF file: link tree, 3D view, joint sliders and the properties of the selected link.",
+        "es": "Un brazo de ejemplo cargado desde un fichero URDF: árbol de eslabones, vista 3D, deslizadores de las articulaciones y propiedades del eslabón seleccionado.",
+        "fr": "Un bras d'exemple chargé depuis un fichier URDF : arbre des segments, vue 3D, curseurs des articulations et propriétés du segment sélectionné.",
+        "it": "Un braccio di esempio caricato da un file URDF: albero dei link, vista 3D, cursori dei giunti e proprietà del link selezionato.",
+        "de": "Ein Beispielarm aus einer URDF-Datei: Gliederbaum, 3D-Ansicht, Gelenkregler und die Eigenschaften des ausgewählten Glieds.",
+        "zh": "从 URDF 文件加载的示例机械臂：连杆树、3D 视图、关节滑块以及所选连杆的属性。",
+        "ja": "URDF ファイルから読み込んだサンプルアーム：リンクツリー、3D ビュー、関節スライダー、選択したリンクのプロパティ。",
+        "pt": "Um braço de exemplo carregado de um ficheiro URDF: árvore de elos, vista 3D, cursores das juntas e propriedades do elo selecionado."
+      }
+    },
+    {
+      "file": "dof.png",
+      "alt": {
+        "en": "Degrees of freedom check",
+        "es": "Comprobación de grados de libertad",
+        "fr": "Contrôle des degrés de liberté",
+        "it": "Controllo dei gradi di libertà",
+        "de": "Prüfung der Freiheitsgrade",
+        "zh": "自由度检查",
+        "ja": "自由度チェック",
+        "pt": "Verificação dos graus de liberdade"
+      },
+      "caption": {
+        "en": "The check of the degrees of freedom before uploading the model to the server.",
+        "es": "La comprobación de los grados de libertad antes de subir el modelo al servidor.",
+        "fr": "Le contrôle des degrés de liberté avant d'envoyer le modèle au serveur.",
+        "it": "Il controllo dei gradi di libertà prima di caricare il modello sul server.",
+        "de": "Die Prüfung der Freiheitsgrade, bevor das Modell auf den Server geladen wird.",
+        "zh": "将模型上传到服务器之前的自由度检查。",
+        "ja": "モデルをサーバーにアップロードする前の自由度チェック。",
+        "pt": "A verificação dos graus de liberdade antes de enviar o modelo para o servidor."
+      }
+    }
+  ]
+}

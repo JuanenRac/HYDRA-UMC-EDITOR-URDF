@@ -84,6 +84,22 @@ A **HYDRA-UMC-EDITOR-URDF** é a ferramenta de ambiente de trabalho que transfor
   <img src="images/architecture.svg" alt="HYDRA-UMC-EDITOR-URDF architecture" width="100%">
 </p>
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/editor.png" alt="O editor de robôs" width="100%">
+</p>
+
+<p align="center"><em>Um braço de exemplo carregado de um ficheiro URDF: árvore de elos, vista 3D, cursores das juntas e propriedades do elo selecionado.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/dof.png" alt="Verificação dos graus de liberdade" width="100%">
+</p>
+
+<p align="center"><em>A verificação dos graus de liberdade antes de enviar o modelo para o servidor.</em></p>
+
 ## ✨ Funcionalidades
 
 ### Carregamento da origem - GitHub ou pasta local
@@ -361,7 +377,7 @@ HYDRA-UMC-EDITOR-URDF/
 │   ├── server/                      o cliente do HYDRA-UMC-SERVER
 │   └── ui/                          janela, painéis, diálogos e tema
 ├── assets/                          ícone, tema escuro e o painel Qt Quick
-├── images/                          faixa e imagens do README
+├── images/                          Banner e capturas do README
 ├── language/                        english/spanish/italian/french/german/japanese/chinese/portuguese.lng - ficam ao lado do exe, não empacotados
 ├── docs/                            documentos do projeto
 ├── tests/                           Suíte pytest real (355 testes) - só lógica pura, sem importar PySide6 em lado nenhum

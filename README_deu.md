@@ -82,6 +82,22 @@ Erstellt mit **Python** und **PySide6/Qt6**, unter Verwendung derselben architek
   <img src="images/architecture.svg" alt="HYDRA-UMC-EDITOR-URDF architecture" width="100%">
 </p>
 
+## 🖼️ Screenshots
+
+Aufgenommen auf einem Prüfstand mit erfundenen Beispieldaten und ohne eine echte Anlage dahinter.
+
+<p align="center">
+  <img src="images/screenshots/editor.png" alt="Der Robotereditor" width="100%">
+</p>
+
+<p align="center"><em>Ein Beispielarm aus einer URDF-Datei: Gliederbaum, 3D-Ansicht, Gelenkregler und die Eigenschaften des ausgewählten Glieds.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/dof.png" alt="Prüfung der Freiheitsgrade" width="100%">
+</p>
+
+<p align="center"><em>Die Prüfung der Freiheitsgrade, bevor das Modell auf den Server geladen wird.</em></p>
+
 ## ✨ Funktionen
 
 ### Quellen laden - GitHub oder lokaler Ordner
@@ -372,7 +388,7 @@ HYDRA-UMC-EDITOR-URDF/
 │   ├── server/                      der Client von HYDRA-UMC-SERVER
 │   └── ui/                          Fenster, Docks, Dialoge und Thema
 ├── assets/                          Symbol, dunkles Thema und das Qt-Quick-Bedienfeld
-├── images/                          Banner und Bilder der README
+├── images/                          README-Banner und Screenshots
 ├── language/                        english/spanish/italian/french/german/japanese/chinese/portuguese.lng - liegt neben der exe, nicht gebündelt
 ├── docs/                            Dokumente des Projekts
 ├── tests/                           Echte pytest-Suite (355 Tests) - nur reine Logik, hier wird nirgends PySide6 importiert
