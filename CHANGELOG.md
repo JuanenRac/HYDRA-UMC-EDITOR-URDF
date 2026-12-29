@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- READMEs: the safety note says which real machines motion commands have moved (a 3D printer and a pick and place machine, not a CNC or a laser).
+
 ### Fixed
 
 - **A URDF number is read as a plain decimal only:** the parser handed every numeric attribute to `float()`, which also reads `1_0` as 10 and the digits of other scripts (`١٢`, `１２`) as numbers, so such a value became a real length, mass or limit. It is now refused as "must be a real number", while `+2`, `.5`, `5.`, `1e-3` and surrounding spaces are still read and `nan`/`inf` keep their own "finite" message. Tests in `tests/test_urdf_parser.py`.
