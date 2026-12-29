@@ -108,7 +108,7 @@ def test_lookup_falls_back_to_the_key_itself_when_missing(monkeypatch):
 
 def test_lookup_applies_keyword_substitution(monkeypatch):
     monkeypatch.setattr(i18n, "_translations", {"GREETING": "Hola, {name}!"})
-    assert i18n._("GREETING", name="Juan") == "Hola, Juan!"
+    assert i18n._("GREETING", name="Alex") == "Hola, Alex!"
 
 
 def test_lookup_missing_substitution_key_returns_unsubstituted_text(monkeypatch):

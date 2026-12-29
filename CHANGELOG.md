@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Sample data:** the tests and examples use invented names and addresses.
+
 ### Added
 
 - Screenshots in the README, in the eight languages, and `tools/capture_screenshots.py`, which takes them from the real window placed off the desktop.
