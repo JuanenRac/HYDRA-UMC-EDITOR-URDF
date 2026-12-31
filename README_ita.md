@@ -393,7 +393,7 @@ HYDRA-UMC-EDITOR-URDF/
 ├── images/                          Banner e schermate del README
 ├── language/                        english/spanish/italian/french/german/japanese/chinese/portuguese.lng - si trova accanto all'exe, non incorporato
 ├── docs/                            documenti del progetto
-├── tests/                           Vera suite pytest (355 test) - solo logica pura, nessun import di PySide6 qui
+├── tests/                           Vera suite pytest (775 test) - solo logica pura, nessun import di PySide6 qui
 ├── tools/                           strumenti del progetto e controlli della CI
 ├── .github/                         workflow di CI e modelli di segnalazione
 ├── main.py                          Punto di ingresso - QApplication, tema, avvio massimizzato, toggle fullscreen F11; --qtquick passa al pannello sotto

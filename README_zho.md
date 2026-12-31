@@ -385,7 +385,7 @@ HYDRA-UMC-EDITOR-URDF/
 ├── images/                          README 横幅和截图
 ├── language/                        english/spanish/italian/french/german/chinese/japanese/portuguese.lng —— 位于 exe 旁边，未打包
 ├── docs/                            项目文档
-├── tests/                           真实的 pytest 套件(355 个测试)——只测纯逻辑,这里完全没有导入 PySide6
+├── tests/                           真实的 pytest 套件(775 个测试)——只测纯逻辑,这里完全没有导入 PySide6
 ├── tools/                           项目工具和 CI 检查
 ├── .github/                         CI 工作流和 Issue 模板
 ├── main.py                          入口点——QApplication、主题、最大化启动、F11 全屏切换；--qtquick 切换到下方面板

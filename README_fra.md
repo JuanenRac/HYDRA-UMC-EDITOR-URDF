@@ -394,7 +394,7 @@ HYDRA-UMC-EDITOR-URDF/
 ├── images/                          Bannière et captures du README
 ├── language/                        english/spanish/italian/french/german/japanese/chinese/portuguese.lng - se trouve a cote de l'exe, pas integre
 ├── docs/                            documents du projet
-├── tests/                           Vraie suite pytest (355 tests) - logique pure uniquement, aucun import de PySide6 ici
+├── tests/                           Vraie suite pytest (775 tests) - logique pure uniquement, aucun import de PySide6 ici
 ├── tools/                           outils du projet et vérifications de la CI
 ├── .github/                         workflow de CI et modèles de tickets
 ├── main.py                          Point d'entree - QApplication, theme, demarrage maximise, bascule plein ecran F11 ; --qtquick bascule vers le panneau ci-dessous
