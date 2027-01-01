@@ -399,19 +399,19 @@
             "de": "Echte pytest-Suite",
             "fr": "Vraie suite pytest",
             "it": "Vera suite pytest",
-            "ja": "実際の pytest スイート(355 件の",
-            "zh": "真实的 pytest 套件(355 个测试)",
+            "ja": "実際の pytest スイート(775 件の",
+            "zh": "真实的 pytest 套件(775 个测试)",
             "pt": "Suíte pytest real"
           },
           "tree_desc": {
-            "en": "Real pytest suite (355 tests) - pure logic only, no PySide6 import anywhere here",
-            "es": "Suite real de pytest (355 pruebas) - solo logica pura, sin ningun import de PySide6 aqui",
-            "de": "Echte pytest-Suite (355 Tests) - nur reine Logik, hier wird nirgends PySide6 importiert",
-            "fr": "Vraie suite pytest (355 tests) - logique pure uniquement, aucun import de PySide6 ici",
-            "it": "Vera suite pytest (355 test) - solo logica pura, nessun import di PySide6 qui",
-            "ja": "実際の pytest スイート(355 件のテスト)—— 純粋なロジックのみ、ここでは PySide6 のインポートは一切なし",
-            "zh": "真实的 pytest 套件(355 个测试)——只测纯逻辑,这里完全没有导入 PySide6",
-            "pt": "Suíte pytest real (355 testes) - só lógica pura, sem importar PySide6 em lado nenhum"
+            "en": "Real pytest suite (775 tests) - pure logic only, no PySide6 import anywhere here",
+            "es": "Suite real de pytest (775 pruebas) - solo logica pura, sin ningun import de PySide6 aqui",
+            "de": "Echte pytest-Suite (775 Tests) - nur reine Logik, hier wird nirgends PySide6 importiert",
+            "fr": "Vraie suite pytest (775 tests) - logique pure uniquement, aucun import de PySide6 ici",
+            "it": "Vera suite pytest (775 test) - solo logica pura, nessun import di PySide6 qui",
+            "ja": "実際の pytest スイート(775 件のテスト)—— 純粋なロジックのみ、ここでは PySide6 のインポートは一切なし",
+            "zh": "真实的 pytest 套件(775 个测试)——只测纯逻辑,这里完全没有导入 PySide6",
+            "pt": "Suíte pytest real (775 testes) - só lógica pura, sem importar PySide6 em lado nenhum"
           }
         },
         {

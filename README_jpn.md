@@ -392,7 +392,7 @@ HYDRA-UMC-EDITOR-URDF/
 ├── images/                          README のバナーとスクリーンショット
 ├── language/                        english/spanish/italian/french/german/chinese/japanese/portuguese.lng —— exe の隣に置かれ、バンドルされない
 ├── docs/                            プロジェクトの文書
-├── tests/                           実際の pytest スイート(355 件のテスト)—— 純粋なロジックのみ、ここでは PySide6 のインポートは一切なし
+├── tests/                           実際の pytest スイート(775 件のテスト)—— 純粋なロジックのみ、ここでは PySide6 のインポートは一切なし
 ├── tools/                           プロジェクトのツールと CI の検査
 ├── .github/                         CI ワークフローと Issue テンプレート
 ├── main.py                          エントリポイント——QApplication、テーマ、最大化起動、F11 フルスクリーン切替。--qtquick で下記のデッキに切り替え

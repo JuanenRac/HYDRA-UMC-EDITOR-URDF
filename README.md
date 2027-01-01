@@ -408,7 +408,7 @@ HYDRA-UMC-EDITOR-URDF/
 ├── images/                          README banner and screenshots
 ├── language/                        english/spanish/italian/french/german/japanese/chinese/portuguese.lng - sits beside the exe, not bundled
 ├── docs/                            documents of the project
-├── tests/                           Real pytest suite (355 tests) - pure logic only, no PySide6 import anywhere here
+├── tests/                           Real pytest suite (775 tests) - pure logic only, no PySide6 import anywhere here
 ├── tools/                           project tools and CI checks
 ├── .github/                         CI workflow and issue templates
 ├── main.py                          Entry point - QApplication, theme, maximized start, F11 fullscreen toggle; --qtquick switches to the deck below
